@@ -635,8 +635,30 @@ void Camera::getDetectorImageSize(Size& size)
 {
 	DEB_MEMBER_FUNCT();
 
-	//@BEGIN : Get Detector size in pixels from Driver/API
-	size = Size(PIXEL_NB_WIDTH, PIXEL_NB_HEIGHT);
+	TUCAM_VALUE_TEXT valText = {};
+	char szRes[64] = {};
+	valText.nID = TUIDC_RESOLUTION;
+	valText.dbValue = 0;
+	valText.nTextSize = sizeof(szRes);
+	valText.pText = &szRes[0];
+
+	int width = 0;
+	int height = 0;
+	if (TUCAMRET_SUCCESS == TUCAM_Capa_GetValueText(m_opCam.hIdxTUCam, &valText))
+	{
+		std::string resolution = valText.pText;
+		auto pos = resolution.find('x');
+		width  = std::stoi(resolution.substr(0, pos));
+		height = std::stoi(resolution.substr(pos + 1));
+	}
+	else
+	{
+		width = PIXEL_NB_WIDTH;
+		height = PIXEL_NB_HEIGHT;
+	}
+	DEB_ALWAYS() << "Camera max resolution: " << width << "x" << height;
+	
+	size = Size(width, height);
 	//@END
 }
 
