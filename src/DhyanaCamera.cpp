@@ -1099,6 +1099,34 @@ void Camera::getTemperature(double& temp)
 //-----------------------------------------------------
 //
 //-----------------------------------------------------  
+void Camera::setThermoelectricCooler(bool enable)
+{
+	DEB_MEMBER_FUNCT();
+
+	if(TUCAMRET_SUCCESS != TUCAM_Capa_SetValue(m_opCam.hIdxTUCam, TUIDC_ENABLETEC, enable))
+	{
+		THROW_HW_ERROR(Error) << "Unable to Write TUIDC_ENABLETEC to the camera !";
+	}
+}
+
+//-----------------------------------------------------
+//
+//-----------------------------------------------------  
+void Camera::getThermoelectricCooler(bool& enable)
+{
+	DEB_MEMBER_FUNCT();
+
+	int pnVal = 0;
+	if(TUCAMRET_SUCCESS != TUCAM_Capa_GetValue(m_opCam.hIdxTUCam, TUIDC_ENABLETEC, &pnVal))
+	{
+		THROW_HW_ERROR(Error) << "Unable to Read TUIDC_ENABLETEC from the camera !";
+	}
+	enable = (bool)pnVal;
+}
+
+//-----------------------------------------------------
+//
+//-----------------------------------------------------  
 void Camera::setFanSpeed(unsigned speed)
 {
 	DEB_MEMBER_FUNCT();

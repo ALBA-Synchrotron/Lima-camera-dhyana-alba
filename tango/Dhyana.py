@@ -76,6 +76,7 @@ class Dhyana(Device):
     # ------------------------------------------------------------------
     internal_trigger_timer = device_property(dtype=int, default_value=999)
     temperature_target = device_property(dtype=float, default_value=-10)
+    cooler_enable = device_property(dtype=bool, default_value=False)
     trigger_mode = device_property(dtype=str, default_value="STANDARD")
     trigger_edge = device_property(dtype=str, default_value="RISING")
 
@@ -93,6 +94,8 @@ class Dhyana(Device):
 
         if self.temperature_target:
             self._DhyanaCam.setTemperatureTarget(self.temperature_target)
+        if self.cooler_enable:
+            self._DhyanaCam.setThermoelectricCooler(self.cooler_enable)
         if self.trigger_mode:
             self._DhyanaCam.setTriggerMode(self._TriggerMode[self.trigger_mode.upper()])
         if self.trigger_edge:
@@ -149,6 +152,19 @@ class Dhyana(Device):
         doc="Temperature target",
         fget=_temperature_target_fget,
         fset=_temperature_target_fset,
+    )
+
+    _cooler_enable_fget, _cooler_enable_fset = AttrHelper.make_fget_fset(
+        "cooler_enable", lambda self: self._DhyanaCam
+    )
+    cooler_enable_attr = attribute(
+        name="cooler_enable",
+        dtype=bool,
+        access=AttrWriteType.READ_WRITE,
+        unit="",
+        doc="cooler_enable",
+        fget=_cooler_enable_fget,
+        fset=_cooler_enable_fset,
     )
 
     _trigger_mode_fget, _trigger_mode_fset = AttrHelper.make_fget_fset(

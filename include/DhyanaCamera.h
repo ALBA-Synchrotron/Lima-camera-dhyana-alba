@@ -171,6 +171,9 @@ public:
     void getGlobalGain(TucamGain& gain);
     void getTucamVersion(std::string& version);
     void getFirmwareVersion(std::string& version);
+
+    void setThermoelectricCooler(bool enable);
+    void getThermoelectricCooler(bool& enable);
     
     void getTriggerMode(TucamTriggerMode& mode){mode = m_tucam_trigger_mode;};
     void setTriggerMode(TucamTriggerMode mode){m_tucam_trigger_mode = mode;};

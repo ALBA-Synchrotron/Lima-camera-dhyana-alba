@@ -134,6 +134,9 @@ namespace Dhyana
     void getGlobalGain(TucamGain& gain /Out/);
     void getTucamVersion(std::string& version /Out/);
     void getFirmwareVersion(std::string& version /Out/);
+
+    void setThermoelectricCooler(bool enable);
+    void getThermoelectricCooler(bool& enable);
     
     void getTriggerMode(TucamTriggerMode& mode /Out/);
     void setTriggerMode(TucamTriggerMode mode);

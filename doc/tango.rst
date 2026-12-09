@@ -14,6 +14,7 @@ Property name	         Mandatory	 Default value	                   Description
 internal_trigger_timer   No              999                               Soft timer to generate software
                                                                            trigger in millisecond.
 temperature_target       No              n/a                               To start cooling the detector (C)
+cooler_enable		     No              n/a                               To start cooling the detector (C), some models
 trigger_mode             No              STANDARD                          Tucam trigger mode:
                                                                             * STANDARD
 									    * GLOBAL
@@ -33,6 +34,7 @@ global_gain		rw	DevString	 	Global gain setting on the sensor, HDR, HIGH or LOW
 fan_speed               rw      DevUShort               FAN speed for cooling, from 0 to 10
 temperature             ro      Devdouble               Temperature of the sensor
 temperature_target      rw      Devdouble               Temperature target
+cooler_enable		    rw      DevBoolean              Temperature cooler enable
 firmware_version        ro      DevString               Firmware version
 tucam_version           ro      DevString               TUCAM SDK version
 trigger_mode            rw      DevString               Tucam trigger mode: STANDARD, GLOBAL or SYNCHRONOUS
