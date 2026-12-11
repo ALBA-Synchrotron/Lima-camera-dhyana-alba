@@ -95,7 +95,7 @@ class Dhyana(Device):
         if self.temperature_target:
             self._DhyanaCam.setTemperatureTarget(self.temperature_target)
         if self.cooler_enable:
-            self._DhyanaCam.setThermoelectricCooler(self.cooler_enable)
+            self._DhyanaCam.setCoolerEnable(self.cooler_enable)
         if self.trigger_mode:
             self._DhyanaCam.setTriggerMode(self._TriggerMode[self.trigger_mode.upper()])
         if self.trigger_edge:

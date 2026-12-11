@@ -1099,7 +1099,7 @@ void Camera::getTemperature(double& temp)
 //-----------------------------------------------------
 //
 //-----------------------------------------------------  
-void Camera::setThermoelectricCooler(bool enable)
+void Camera::setCoolerEnable(bool enable)
 {
 	DEB_MEMBER_FUNCT();
 
@@ -1112,7 +1112,7 @@ void Camera::setThermoelectricCooler(bool enable)
 //-----------------------------------------------------
 //
 //-----------------------------------------------------  
-void Camera::getThermoelectricCooler(bool& enable)
+void Camera::getCoolerEnable(bool& enable)
 {
 	DEB_MEMBER_FUNCT();
 
